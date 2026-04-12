@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(curl -s https://park.saitama-u.ac.jp/~agroecology/index.html)"
+      "Bash(curl -s https://park.saitama-u.ac.jp/~agroecology/index.html)",
+      "Edit(/.claude/skills/dd/**)"
     ],
     "additionalDirectories": [
       "\\tmp"
