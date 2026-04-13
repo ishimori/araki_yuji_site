@@ -3,3 +3,7 @@
 
 # Verification screenshots (dev only)
 /*.png
+
+# Claude Code local settings (permissions contain Bash(*))
+.claude/settings.json
+.claude/settings.local.json
