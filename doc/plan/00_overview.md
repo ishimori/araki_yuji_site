@@ -21,11 +21,12 @@
 | DD-003 | Phase 3 | デザイン設計（レイアウト・配色・タイポグラフィ） | [03_design_spec.md](03_design_spec.md) |
 | DD-004 | Phase 4-Step1 | 共通部分（CSS基盤・ヘッダー・ナビ・フッター） | [04_implementation.md](04_implementation.md) |
 | DD-005 | Phase 4-Step2 | トップページ実装 | [04_implementation.md](04_implementation.md) |
-| DD-006 | Phase 4-Step3 | プロフィールページ実装 | [04_implementation.md](04_implementation.md) |
-| DD-007 | Phase 4-Step4 | 業績ページ実装 | [04_implementation.md](04_implementation.md) |
-| DD-008 | Phase 4-Step5 | 研究室紹介ページ実装 | [04_implementation.md](04_implementation.md) |
-| DD-009 | Phase 4-Step6 | 農場だよりページ実装 | [04_implementation.md](04_implementation.md) |
-| DD-010 | Phase 4-Step7 | その他ページ（class/access/tour）実装 | [04_implementation.md](04_implementation.md) |
+| — | **レビューゲート** | トップページの見た目を確認・合意してから次へ | — |
+| DD-006 | Phase 4-Step3 | プロフィールページ実装 ※並列 | [04_implementation.md](04_implementation.md) |
+| DD-007 | Phase 4-Step4 | 業績ページ実装 ※並列 | [04_implementation.md](04_implementation.md) |
+| DD-008 | Phase 4-Step5 | 研究室紹介ページ実装 ※並列 | [04_implementation.md](04_implementation.md) |
+| DD-009 | Phase 4-Step6 | 農場だよりページ実装 ※並列 | [04_implementation.md](04_implementation.md) |
+| DD-010 | Phase 4-Step7 | その他ページ（class/access/tour）実装 ※並列 | [04_implementation.md](04_implementation.md) |
 | DD-011 | Phase 4-Step8 | モバイル対応 | [04_implementation.md](04_implementation.md) |
 | DD-012 | Phase 5 | 検証・調整 | [05_verification.md](05_verification.md) |
 
@@ -33,8 +34,12 @@
 
 - [x] 元サイトのダウンロード完了
 - [x] ファイル構造の把握（README.md）
-- [ ] Phase 1: コンテンツ分析
-- [ ] Phase 2: 調査・方針策定
-- [ ] Phase 3: デザイン設計
-- [ ] Phase 4: 実装
-- [ ] Phase 5: 検証
+- [x] Phase 1: コンテンツ分析（DD-001 完了）
+- [x] Phase 2: 調査・方針策定（DD-002 完了）
+- [x] Phase 3: デザイン設計（DD-003 完了）
+- [ ] Phase 4: 実装（DD-004〜011）
+  - [ ] DD-004: 共通CSS基盤
+  - [ ] DD-005: トップページ → **レビューゲート**
+  - [ ] DD-006〜010: 各ページ（並列）
+  - [ ] DD-011: モバイル対応
+- [ ] Phase 5: 検証（DD-012）

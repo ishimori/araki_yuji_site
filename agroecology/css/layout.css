@@ -1,0 +1,172 @@
+/* layout.css - コンテナ・ヘッダー・フッター・セクション基盤 */
+
+/* ========================================
+   ベース
+======================================== */
+
+body {
+  font-family: var(--font-body-ja);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+  color: var(--color-text-body);
+  background-color: var(--color-bg-main);
+  min-width: 320px;
+}
+
+/* ========================================
+   サイト全体ラッパー
+======================================== */
+
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: var(--color-primary);
+  height: var(--header-height);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-logo {
+  font-family: var(--font-heading-ja);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  letter-spacing: var(--letter-spacing-heading);
+  white-space: nowrap;
+}
+
+/* ========================================
+   コンテンツエリア
+======================================== */
+
+.page-content {
+  flex: 1;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+/* ページタイトル */
+.page-title {
+  padding: var(--space-lg) 0 var(--space-md);
+  border-bottom: 2px solid var(--color-primary);
+  margin-bottom: var(--space-xl);
+}
+
+.page-title h2 {
+  font-family: var(--font-heading-ja);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  color: var(--color-text-heading);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.page-title h2 .en {
+  font-family: var(--font-heading-en);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text-sub);
+  margin-left: var(--space-md);
+}
+
+/* コンテンツ内部 */
+.content-area {
+  line-height: var(--line-height-body);
+}
+
+/* ========================================
+   フッター
+======================================== */
+
+#site-footer {
+  background-color: var(--color-footer);
+  color: var(--color-text-inverse);
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-copyright {
+  font-size: var(--font-size-sm);
+  color: rgba(250,250,247,0.7);
+  margin-top: var(--space-sm);
+}
+
+/* ========================================
+   セクション基盤
+======================================== */
+
+section {
+  padding: var(--section-padding-v) 0;
+}
+
+section + section {
+  border-top: 1px solid var(--color-border);
+}
+
+/* スキップリンク */
+#hpb-skip {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  z-index: 999;
+}
+
+#hpb-skip a {
+  display: block;
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+}
+
+#hpb-skip a:focus {
+  top: 0;
+  position: fixed;
+}
+
+/* ========================================
+   レスポンシブ
+======================================== */
+
+@media (max-width: 1099px) {
+  .page-content {
+    padding: var(--space-xl) var(--space-md);
+  }
+}
+
+@media (max-width: 767px) {
+  .page-content {
+    padding: var(--space-lg) var(--space-md);
+  }
+}

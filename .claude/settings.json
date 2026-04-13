@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(curl -s https://park.saitama-u.ac.jp/~agroecology/index.html)",
-      "Edit(/.claude/skills/dd/**)"
+      "Edit(/.claude/skills/dd/**)",
+      "Bash(py -0)",
+      "Bash(where python3.10 python3.11 python3.12)"
     ],
     "additionalDirectories": [
       "\\tmp"

@@ -1,0 +1,395 @@
+/* pages.css - ページ固有スタイル（DD-005〜DD-010 で実装予定） */
+
+/* ========================================
+   トップページ（page-top）
+======================================== */
+
+/* page-content のトップ余白を消す（hero直後のため） */
+.page-content--no-top {
+  padding-top: 0;
+}
+
+/* ヒーロー画像エリア: site-wrapper直下で全幅 */
+.hero {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .hero { height: 240px; }
+}
+
+/* ========== ヒーローカルーセル ========== */
+.hero-carousel {
+  position: relative;
+}
+
+.hero-carousel__track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-carousel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.hero-carousel__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
+}
+
+/* 矢印ボタン */
+.hero-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.hero-carousel__arrow:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-carousel__arrow--prev { left: var(--space-md); }
+.hero-carousel__arrow--next { right: var(--space-md); }
+
+/* ドットナビ */
+.hero-carousel__dots {
+  position: absolute;
+  bottom: var(--space-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-xs);
+  z-index: 10;
+}
+
+.hero-carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero-carousel__dot.is-active {
+  background: #fff;
+  transform: scale(1.25);
+}
+
+.hero-carousel__dot:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* ページトップコンテンツラッパー */
+.page-top-content {
+  padding: 0;
+}
+
+/* ========== 研究テーマセクション ========== */
+/* セクション全体に背景色（full-bleed）*/
+.research-themes {
+  background-color: var(--color-bg-section-alt);
+  margin-left: calc(-1 * var(--space-lg));
+  margin-right: calc(-1 * var(--space-lg));
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.research-themes__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-sub);
+}
+
+/* 4項目をカードグリッドに */
+.research-themes__list {
+  list-style: none;
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  counter-reset: theme-counter;
+}
+
+.research-themes__list li {
+  counter-increment: theme-counter;
+  background: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 2px;
+  padding: var(--space-md) var(--space-lg);
+  line-height: var(--line-height-body);
+  font-weight: 500;
+  color: var(--color-text-heading);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.research-themes__list li::before {
+  content: counter(theme-counter);
+  font-family: var(--font-heading-en);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  opacity: 0.5;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .research-themes__list { grid-template-columns: 1fr; }
+  .research-themes {
+    margin-left: calc(-1 * var(--space-md));
+    margin-right: calc(-1 * var(--space-md));
+    padding: var(--space-xl) var(--space-md);
+  }
+}
+
+.research-themes__links {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  margin-bottom: var(--space-sm);
+}
+
+.research-themes__welcome {
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.research-themes__dept-links {
+  list-style: none;
+  margin: var(--space-sm) 0 var(--space-md);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+}
+
+.research-themes__dept-links li {
+  font-size: var(--font-size-sm);
+}
+
+.research-themes__dept-links li::before {
+  content: '→ ';
+  color: var(--color-primary);
+}
+
+.research-themes__pr {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  margin-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+}
+
+/* ========== TOPICSセクション ========== */
+.topics-section {
+  /* 白背景 → layout.css の section スタイルそのまま */
+}
+
+/* トップページ: section間のborder-topをリセット（交互背景と干渉するため） */
+.page-top .research-themes,
+.page-top .topics-section,
+.page-top .news-section {
+  border-top: none;
+}
+
+/* ========== NEWSセクション ========== */
+/* 交互背景（full-bleed） */
+.news-section {
+  background-color: var(--color-bg-section-alt);
+  margin-left: calc(-1 * var(--space-lg));
+  margin-right: calc(-1 * var(--space-lg));
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+@media (max-width: 767px) {
+  .news-section {
+    margin-left: calc(-1 * var(--space-md));
+    margin-right: calc(-1 * var(--space-md));
+    padding: var(--space-xl) var(--space-md);
+  }
+}
+
+.news-section__sub {
+  font-size: var(--font-size-sm);
+  font-family: var(--font-body-ja);
+  font-weight: 400;
+  color: var(--color-text-sub);
+  margin-left: var(--space-sm);
+}
+
+/* TOPICSリスト */
+.topics-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topics-list li {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.topics-list li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+}
+
+.topics-list li:last-child {
+  border-bottom: none;
+}
+
+.topics-list li.is-hidden {
+  display: none;
+}
+
+/* NEWSリスト */
+.news-list {
+  margin: 0;
+  padding: 0;
+}
+
+.news-list > div {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.news-list > div.is-hidden {
+  display: none;
+}
+
+.news-list dt {
+  flex: 0 0 8rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  font-family: var(--font-ui-en);
+}
+
+.news-list dd {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+}
+
+@media (max-width: 767px) {
+  .news-list > div { flex-direction: column; gap: var(--space-xs); }
+  .news-list dt    { flex: none; }
+}
+
+/* 「もっと見る」ボタン */
+.show-more-btn {
+  display: block;
+  margin: var(--space-md) auto 0;
+  padding: var(--space-xs) var(--space-xl);
+  background: none;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  font-family: var(--font-body-ja);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.show-more-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.show-more-btn.is-expanded {
+  display: none;
+}
+
+/* ========================================
+   業績（page-achievement）
+======================================== */
+/* .jump-nav（7項目） */
+
+/* ========================================
+   研究室紹介（page-laboratory）
+======================================== */
+/* .student-grid, .student-card, h4.research-theme */
+
+/* ========================================
+   農場だより（page-farm）
+======================================== */
+/* .article-grid, .article-card */
+
+/* ========================================
+   プロフィール（page-profile）
+======================================== */
+/* img.profile-photo */
+
+/* ========================================
+   講義（page-class）
+======================================== */
+/* 共通テーブルのみ使用 */
+
+/* ========================================
+   アクセス（page-access）
+======================================== */
+.page-access .map-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+}
+
+.page-access .map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ========================================
+   出張記録（page-tour）
+======================================== */
+/* section.year-section > h3 */
