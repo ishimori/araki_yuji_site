@@ -1,171 +1,94 @@
-# 荒木祐二研究室 サイトリニューアルプロジェクト
+# 荒木祐二研究室サイト リニューアル
 
-埼玉大学 荒木祐二研究室（栽培生態学）の既存サイトを、**コンテンツを変更せずに見た目をブラッシュアップ**するプロジェクト。
+埼玉大学 荒木祐二教授の栽培生態学研究室サイトを、コンテンツを維持したままデザイン・レイアウトを刷新し、レスポンシブ対応するプロジェクト。
 
-元サイト: https://park.saitama-u.ac.jp/~agroecology/index.html
+**元サイト**: https://park.saitama-u.ac.jp/~agroecology/
 
-## プロジェクト方針
+## 目的
 
-- コンテンツ（テキスト・画像・PDF）は一切変更しない
-- レイアウト・デザイン・CSSのみを刷新する
-- 既存のページ構成・ナビゲーション構造は維持する
+- 大学教授の研究室にふさわしい「風格」と「信頼感」を持つサイトへ刷新
+- モバイル対応（レスポンシブ化）
+- 既存コンテンツ（テキスト・画像・PDF・外部リンク）は一切変更しない
 
----
+## 技術スタック
 
-## サイト構造
+- 素の HTML + CSS（フレームワークなし）
+- ビルドツールなし（静的 HTML）
+- 元サイトは HTML 4.01 + Homepage Builder 生成
 
-### ページ一覧（8ページ + モバイル版）
+## ローカル確認
 
-| ファイル | ページ名 | 内容 |
-|---------|---------|------|
-| `index.html` | トップページ | 研究テーマ紹介、TOPICS（更新履歴）、NEWS（新着情報） |
-| `profile.html` | プロフィール | 自己紹介、研究分野、学歴、職歴、メッセージ |
-| `tour.html` | 出張・渡航の記録 | カンボジア出張記録（工事中ページ） |
-| `achievement.html` | 教育・研究業績 | 著書・論文・学会発表・研究費（最大167KB、テキスト量多い） |
-| `class.html` | 担当講義・実習 | 講義一覧テーブル（教育学部、大学院等） |
-| `laboratory.html` | 研究室紹介 | ゼミ生紹介（写真+研究テーマ）、卒業生、活動記録 |
-| `farm.html` | 大久保農場だより | 農場紹介、スタッフ紹介、学びの窓、実習の様子 |
-| `access.html` | アクセス | Google Maps埋め込み、交通案内 |
-| `sp/index.html` | モバイル版トップ | デスクトップ版index.htmlと同一内容 |
+静的HTMLなので、ブラウザで直接開くだけで確認できます。
 
-### ナビゲーション構造
-
-```
-[ヘッダー] ロゴ + 連絡先（TEL/FAX, Email, 住所）
-
-[左サイドバー]
-  メインメニュー（5項目）:
-    1. トップページ     → index.html
-    2. プロフィール     → profile.html
-    3. 出張・渡航の記録  → tour.html
-    4. 教育・研究業績    → achievement.html
-    5. 担当講義・実習    → class.html
-
-  バナーリンク（3項目）:
-    1. 研究室紹介       → laboratory.html
-    2. 大久保農場だより  → farm.html
-    3. アクセス         → access.html
-
-  研究室情報（住所・TEL・Email・カウンター）
-
-[メインコンテンツ] 各ページ固有の内容（右側650px）
-
-[フッター] copyright©2012 Agroecology Laboratory
+```bash
+# agroecology/ 配下のHTMLをブラウザで開く
+open agroecology/index.html        # macOS
+start agroecology/index.html       # Windows
 ```
 
----
-
-## 共通レイアウト（全ページ共通）
-
-全ページが同一のHTML構造を共有:
+## ディレクトリ構成
 
 ```
-#hpb-container          … 全体ラッパー
-├── #hpb-header         … ヘッダー（94px）
-│   ├── #hpb-headerMain     … h1（SEO用、非表示）
-│   ├── #hpb-headerLogo     … ロゴ（背景画像: logo_1Ad1111121111111.png）
-│   └── #hpb-headerExtra1   … 連絡先
-├── #hpb-inner          … コンテンツ領域（900px）
-│   ├── #hpb-title      … ページタイトル（h2 or トップ画像）
-│   ├── #hpb-wrapper
-│   │   └── #hpb-main   … メインコンテンツ（650px）
-│   ├── #hpb-nav        … 左サイドバー・メニュー（220px）
-│   └── #hpb-aside      … 左サイドバー・バナー＋研究室情報
-└── #hpb-footer         … フッター（128px）
+araki_yuji_site/
+├── agroecology/            ← サイト本体（HTML・CSS・画像・PDF）
+│   ├── index.html          ← トップページ
+│   ├── profile.html        ← プロフィール
+│   ├── achievement.html    ← 教育・研究業績
+│   ├── laboratory.html     ← 研究室紹介
+│   ├── farm.html           ← 大久保農場だより
+│   ├── class.html          ← 担当講義
+│   ├── access.html         ← アクセス
+│   ├── tour.html           ← 出張記録（工事中）
+│   ├── css/                ← スタイルシート
+│   └── sp/                 ← 旧モバイル版（レスポンシブ化で不要予定）
+├── doc/
+│   ├── DD/                 ← 設計ドキュメント（DD）
+│   ├── plan/               ← 計画書
+│   ├── about/              ← 既存サイト分析資料
+│   ├── templates/          ← DD・コーディング規約テンプレート
+│   └── archived/           ← 完了済みDDアーカイブ
+└── CLAUDE.md               ← AI開発ガイド
 ```
 
-レイアウト: **左サイドバー220px + メインコンテンツ650px = 900px固定幅**
+## 進捗
 
----
+全体計画の詳細は [doc/plan/00_overview.md](doc/plan/00_overview.md) を参照。
 
-## CSS構成
+| フェーズ | DD | 内容 | 状態 |
+|---------|-----|------|------|
+| Phase 1 | DD-001 | 現状分析・コンテンツ言語化 | 完了 |
+| Phase 2 | DD-002 | 他大学サイト調査・デザイン方針策定 | 完了 |
+| Phase 3 | DD-003 | デザイン設計 | 完了 |
+| Phase 4 | DD-004 | 共通部分（CSS基盤・ヘッダー・ナビ・フッター） | 完了 |
+|  | DD-005 | トップページ実装 | 完了 |
+|  | DD-006 | プロフィールページ実装 | 完了 |
+|  | DD-007 | 業績ページ実装 | 完了 |
+|  | DD-008 | 研究室紹介ページ実装 | 完了 |
+|  | DD-009 | 農場だよりページ実装 | 完了 |
+|  | DD-010 | その他ページ実装（class/access/tour） | 完了 |
+|  | DD-011 | モバイル対応 | 完了 |
+| Phase 5 | DD-012 | 検証・調整 | 未着手 |
+| — | DD-013 | コンテンツ改良（研究内容の言語化） | 進行中 |
 
-| ファイル | 役割 | 内容 |
-|---------|------|------|
-| `hpbparts.css` | 部品ライブラリ | フロートクリア、見出し、画像ボックス、HR、バナーリスト等の基本部品 |
-| `container_1Ad_2c_left.css` | レイアウト | 2カラム左サイドバー構造、ヘッダー/フッター配置、ナビメニュースタイル |
-| `main_1Ad_2c.css` | メインスタイル | ヘッダー/フッター装飾、h2-h5、テーブル、リスト、バナー画像、TOPICSセクション |
-| `user.css` | カスタム | テーマカラー（緑 #3C7C00）のオーバーライド |
-| `table.css` | テーブル | class.htmlで使用（※破損の可能性あり、要確認） |
+## 制約事項
 
-読み込み順: `hpbparts.css` → `container_1Ad_2c_left.css` → `main_1Ad_2c.css` → `user.css`
+- **コンテンツ不変**: テキスト・画像パス・PDFリンク・外部リンクは変更しない
+- **ページ構成維持**: 8ページ構成を基本維持
+- **HTMLの変更は最小限**: CSSの置き換えが主、HTML構造変更は必要箇所のみ
+- **不足アセット**: 元サイトから curl で取得
 
-テーマカラー: **緑系 (#3C7C00, #3C7A01, #6CBD1E, #88de32)**
+## 開発フロー
 
----
+DD（設計ドキュメント）管理による9ステップのフルフローを採用。
 
-## 画像ファイル分類
+1. DD作成 → 2. 仕様確認 → 3. 実装前チェック → 4. コーディング → 5. テスト作成 → 6. コード検証 → 7. レビュー → 8. 仕様書同期 → 9. コミット・アーカイブ
 
-### UI・装飾画像（CSS背景等、全ページ共通）
+詳細は [doc/development-flow-full.md](doc/development-flow-full.md) を参照。
 
-| ファイル | 用途 |
-|---------|------|
-| `logo_1Ad.png` / `logo_1Ad1111121111111.png` | ヘッダーロゴ |
-| `top_mainimg_1Ad_202102191.png` | トップページヘッダー画像（900x220px） |
-| `content_title_1Ad.png` | h2背景（ページタイトルバー） |
-| `mainmenu_1Ad_01.png` / `_on.png` | ナビメニュー通常/ホバー |
-| `navtitle_1Ad_02.png` | ナビタイトル背景 |
-| `top_banner_1Ad_01.png` | バナー「研究室紹介」 |
-| `am500_fo047.jpg` | バナー「大久保農場だより」 |
-| `top_banner_1Ad_03.png` | バナー「アクセス」 |
-| `point_1Ad.png` / `fpoint_1Ad.png` | リスト・フッターの弾丸マーク |
-| `top_indexBg_1Ad.png` | TOPICS/NEWSセクション見出し背景 |
-| `returnTop_1Ad.png` | ページトップボタン |
-| `fbg_1Ad.png` / `fbg_1Ad11.png` / `fbg_1Ad12.png` | 背景テクスチャ |
-| `bg_1Ad_02_01.png` / `bg_1Ad_02_02.png` | レイアウト背景 |
+## 参考資料
 
-### ページ別ナビボタン（GIF）
-
-| ファイル | 使用ページ | ラベル |
-|---------|-----------|--------|
-| `button11.gif` | achievement.html | 著書 |
-| `button21.gif` | achievement.html | 論文 |
-| `button31.gif` | achievement.html | 学会発表 |
-| `button3121.gif` | achievement.html | 研究費 |
-| `button1111.gif` | laboratory.html | ゼミ生 |
-| `button11211.gif` | laboratory.html | 卒業生 |
-| `button1121.gif` | laboratory.html | 活動記録 |
-| `button4.gif` | farm.html | 農場紹介 |
-| `button1.gif` | farm.html | スタッフ |
-| `button2.gif` | farm.html | イベント |
-| `button32.gif` | farm.html | 実習 |
-| `a_btn152.gif` | tour.html | 工事中アイコン |
-
-### コンテンツ写真
-
-| 使用ページ | 画像 | 内容 |
-|-----------|------|------|
-| profile.html | `DSCF915312111.jpg`, `DSCF9153121112.jpg` | 教授・研究室の写真 |
-| profile.html | `greeting2111211111111111.jpg` | カンボジア |
-| farm.html | `DSCF915311111111111111.jpg`, `IMG_0568_80021111111.jpg` | 農場風景 |
-| farm.html | `DSCF91531211.jpg`, `DSCF915312112.jpg` | スタッフ |
-| access.html | `firm21.jpg` | キャンパスマップ |
-| index.html | `IMG_0571_800_640.jpg`, `IMG_0574_800_640.jpg` | イヌ写真 |
-| index.html | `pop201807_1.png`, `pop201807_2.gif`, `pop201812aftercutting.jpg` | 近況 |
-| laboratory.html | `photos/Downsized/*.jpg/png` | ゼミ生写真（8ファイル） |
-| laboratory.html | `CIMG2246_*.jpg`（70+ファイル） | 活動写真 |
-| laboratory.html | `service-s*.jpg`（6ファイル） | 研究室活動 |
-| tour.html | `CIMG2246_*611.jpg` | カンボジア渡航 |
-
----
-
-## PDF一覧
-
-| ファイル | 内容 | 参照元 |
-|---------|------|--------|
-| `21.pdf` 〜 `26.pdf` | 第21〜26回 栽培・環境教育研究会 | index.html |
-| `2023Iwasaki.pdf` | 岩崎さん博士号取得 | index.html |
-| `202002_45thEventPostpone.pdf` | 農場45周年行事 | index.html |
-| `201804Tokyo.pdf` | 東京新聞記事 | index.html |
-| `20131211poster.pdf` / `20121003poster.pdf` | 講演ポスター | index.html |
-| `20121003impressions.pdf` | 学生の感想 | index.html |
-
----
-
-## 技術情報
-
-- **生成ツール**: JustSystems Homepage Builder Version 22.0.2.0
-- **文字コード**: HTML=UTF-8 / CSS=Shift_JIS
-- **レイアウト**: 900px固定幅、レスポンシブ非対応
-- **モバイル対応**: User-Agent判定でsp/index.htmlへリダイレクト
-- **外部サービス**: Google Analytics (UA-32802843-1, UA-34361874-1)、FC2カウンター
+- [全体計画](doc/plan/00_overview.md)
+- [既存サイト分析](doc/about/site-analysis.md)
+- [デザイン設計](doc/plan/03_design_spec.md)
+- [コーディング規約](doc/templates/coding-standards.md)
+- [検証項目](doc/plan/05_verification.md)
