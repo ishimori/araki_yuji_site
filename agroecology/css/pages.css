@@ -365,7 +365,21 @@
 /* ========================================
    プロフィール（page-profile）
 ======================================== */
-/* img.profile-photo */
+.content-area h5 {
+  font-family: var(--font-body-ja);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-sub);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+/* 研究室紹介：研究テーマ（font color タグの上書き）*/
+.content-area h4 font {
+  color: inherit;
+}
 
 /* ========================================
    講義（page-class）

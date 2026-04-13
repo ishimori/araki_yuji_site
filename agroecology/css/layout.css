@@ -49,12 +49,25 @@ body {
 
 .site-logo {
   font-family: var(--font-heading-ja);
-  font-size: 1.1rem;
-  font-weight: 700;
   color: var(--color-text-inverse);
   text-decoration: none;
   letter-spacing: var(--letter-spacing-heading);
   white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.site-logo__univ {
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.08em;
+}
+
+.site-logo__name {
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 /* ========================================
