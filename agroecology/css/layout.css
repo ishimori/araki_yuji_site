@@ -146,26 +146,40 @@ section + section {
   border-top: 1px solid var(--color-border);
 }
 
-/* スキップリンク */
+/* スキップリンク（WCAG 2.4.1: ブロックスキップ） */
 #hpb-skip {
-  position: absolute;
-  top: -40px;
+  position: fixed;
+  top: 0;
   left: 0;
-  z-index: 999;
+  z-index: 9999;
 }
 
 #hpb-skip a {
   display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-100%);
   padding: var(--space-xs) var(--space-md);
   background-color: var(--color-primary);
   color: var(--color-text-inverse);
   text-decoration: none;
   font-size: var(--font-size-sm);
+  white-space: nowrap;
+  transition: transform 0.15s;
 }
 
 #hpb-skip a:focus {
-  top: 0;
-  position: fixed;
+  transform: translateY(0);
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+/* スキップターゲット: scroll-margin でヘッダー下に表示 / プログラム的フォーカスのアウトライン抑制 */
+[id="hpb-title"]:focus,
+main[tabindex="-1"]:focus {
+  outline: none;
+  scroll-margin-top: calc(var(--header-height) + var(--space-xs));
 }
 
 /* ========================================

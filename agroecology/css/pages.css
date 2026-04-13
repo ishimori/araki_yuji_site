@@ -113,27 +113,42 @@
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: var(--space-xs);
+  gap: 2px; /* 24px ボタン間の視覚的間隔 */
   z-index: 10;
 }
 
+/* WCAG 2.5.8: タップターゲット最小 24×24px */
 .hero-carousel__dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+/* 視覚的なドットは ::after で描画（10px のまま） */
+.hero-carousel__dot::after {
+  content: '';
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.5);
-  border: none;
-  cursor: pointer;
-  padding: 0;
   transition: background 0.2s, transform 0.2s;
+  display: block;
 }
 
-.hero-carousel__dot.is-active {
+.hero-carousel__dot.is-active::after {
   background: #fff;
   transform: scale(1.25);
 }
 
-.hero-carousel__dot:hover {
+.hero-carousel__dot:hover::after {
   background: rgba(255, 255, 255, 0.85);
 }
 
