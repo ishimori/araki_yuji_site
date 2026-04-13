@@ -102,6 +102,20 @@
    セクション見出し（h2〜h4）
 ======================================== */
 
+/* h1: トップページ内コンテンツ見出し（index.html のみ .page-title 外で使用） */
+.content-area h1 {
+  font-family: var(--font-heading-ja);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  color: var(--color-text-heading);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  padding-bottom: var(--space-sm);
+  border-bottom: 3px solid var(--color-primary);
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-lg);
+}
+
 /* h2: セクション見出し */
 .content-area h2 {
   font-family: var(--font-heading-ja);
