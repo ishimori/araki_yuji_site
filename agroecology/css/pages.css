@@ -1280,7 +1280,38 @@
 /* ========================================
    講義（page-class）
 ======================================== */
-/* 共通テーブルのみ使用 */
+
+/* 所属・機関グループセル（rowspanで縦結合された第1列） */
+.page-class .content-area table td[rowspan],
+.page-class .content-area table td.group-cell {
+  background-color: #D8E8D2;
+  font-weight: 600;
+  font-family: var(--font-body-ja);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-heading);
+  vertical-align: middle;
+  text-align: center;
+  padding: var(--space-sm);
+  line-height: 1.5;
+  border-right: 2px solid var(--color-border);
+}
+
+/* 所属グループの開始行に上区切り線 */
+.page-class .content-area table tr:has(td[rowspan]),
+.page-class .content-area table tr:has(td.group-cell) {
+  border-top: 2px solid var(--color-primary);
+}
+
+/* ヘッダー行には区切り線不要 */
+.page-class .content-area table tr:first-child {
+  border-top: none;
+}
+
+/* グループ内の偶数行ストライプは講義列のみ（所属セルに干渉させない） */
+.page-class .content-area tr:nth-child(even) td[rowspan],
+.page-class .content-area tr:nth-child(even) td.group-cell {
+  background-color: #D8E8D2;
+}
 
 /* ========================================
    アクセス（page-access）
