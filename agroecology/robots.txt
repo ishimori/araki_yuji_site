@@ -1,0 +1,8 @@
+# Agroecology Laboratory - Saitama University
+# https://park.saitama-u.ac.jp/~agroecology/
+
+User-agent: *
+Allow: /
+Disallow: /sp/
+
+Sitemap: https://park.saitama-u.ac.jp/~agroecology/sitemap.xml
