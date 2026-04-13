@@ -1,0 +1,5 @@
+# Playwright MCP tool config
+.playwright-mcp/
+
+# Verification screenshots (dev only)
+/*.png
