@@ -7,13 +7,16 @@
     // ========== ヒーローカルーセル ==========
     var carousel = document.querySelector('.hero-carousel');
     if (carousel) {
-      var slides = carousel.querySelectorAll('.hero-carousel__slide');
-      var dots   = carousel.querySelectorAll('.hero-carousel__dot');
-      var btnPrev = carousel.querySelector('.hero-carousel__arrow--prev');
-      var btnNext = carousel.querySelector('.hero-carousel__arrow--next');
-      var current = 0;
-      var total   = slides.length;
+      var slides   = carousel.querySelectorAll('.hero-carousel__slide');
+      var dots     = carousel.querySelectorAll('.hero-carousel__dot');
+      var track    = carousel.querySelector('.hero-carousel__track');
+      var btnPrev  = carousel.querySelector('.hero-carousel__arrow--prev');
+      var btnNext  = carousel.querySelector('.hero-carousel__arrow--next');
+      var btnPause = carousel.querySelector('.hero-carousel__pause');
+      var current  = 0;
+      var total    = slides.length;
       var timer;
+      var isPaused = false;
       var INTERVAL = 5000;
 
       function goTo(index) {
@@ -25,12 +28,37 @@
       }
 
       function startAuto() {
+        if (isPaused) { return; }
+        clearInterval(timer);
+        track.setAttribute('aria-live', 'off');
         timer = setInterval(function () { goTo(current + 1); }, INTERVAL);
       }
 
-      function resetAuto() {
+      function stopAuto() {
         clearInterval(timer);
-        startAuto();
+        track.setAttribute('aria-live', 'polite');
+      }
+
+      function resetAuto() {
+        if (!isPaused) { startAuto(); }
+      }
+
+      // Pause/Play ボタン
+      if (btnPause) {
+        btnPause.addEventListener('click', function () {
+          isPaused = !isPaused;
+          if (isPaused) {
+            stopAuto();
+            btnPause.setAttribute('aria-label', 'スライドショーを再開');
+            btnPause.textContent = '▶';
+            carousel.classList.add('is-paused');
+          } else {
+            startAuto();
+            btnPause.setAttribute('aria-label', 'スライドショーを一時停止');
+            btnPause.innerHTML = '&#9646;&#9646;';
+            carousel.classList.remove('is-paused');
+          }
+        });
       }
 
       if (btnPrev) {
@@ -47,11 +75,11 @@
       });
 
       // ホバー中は自動切り替えを一時停止
-      carousel.addEventListener('mouseenter', function () { clearInterval(timer); });
+      carousel.addEventListener('mouseenter', function () { if (!isPaused) { clearInterval(timer); } });
       carousel.addEventListener('mouseleave', function () { startAuto(); });
 
       // キーボードフォーカスが入ったときも一時停止（WCAG 2.2.2）
-      carousel.addEventListener('focusin', function () { clearInterval(timer); });
+      carousel.addEventListener('focusin', function () { if (!isPaused) { clearInterval(timer); } });
       carousel.addEventListener('focusout', function (e) {
         if (!carousel.contains(e.relatedTarget)) { startAuto(); }
       });

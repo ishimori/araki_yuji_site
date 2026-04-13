@@ -58,7 +58,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.55); /* WCAG AA: #fff on rgba(0,0,0,0.55) ≥ 4.5:1 worst case */
   color: #fff;
   border: none;
   width: 40px;
@@ -75,11 +75,36 @@
 }
 
 .hero-carousel__arrow:hover {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.72);
 }
 
 .hero-carousel__arrow--prev { left: var(--space-md); }
 .hero-carousel__arrow--next { right: var(--space-md); }
+
+/* 一時停止ボタン（WCAG 2.2.2） */
+.hero-carousel__pause {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-md);
+  background: rgba(0, 0, 0, 0.55); /* WCAG AA: #fff on rgba(0,0,0,0.55) ≥ 4.5:1 worst case */
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  cursor: pointer;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.hero-carousel__pause:hover {
+  background: rgba(0, 0, 0, 0.72);
+}
 
 /* ドットナビ */
 .hero-carousel__dots {
@@ -230,7 +255,7 @@
 }
 
 .text-accent {
-  color: var(--color-accent);
+  color: var(--color-accent-dark); /* WCAG AA: 5.98:1 on #FAFAF7, 5.62:1 on #F0F4EC */
 }
 
 .research-themes__dept-links {

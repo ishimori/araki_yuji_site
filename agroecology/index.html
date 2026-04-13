@@ -55,39 +55,39 @@
     </ul>
   </nav>
   <!-- hero: full-width, outside page-content -->
-  <div class="hero hero-carousel" aria-label="ヒーロー画像スライドショー">
-    <div class="hero-carousel__track">
-      <div class="hero-carousel__slide is-active">
+  <div class="hero hero-carousel" aria-label="ヒーロー画像スライドショー" aria-roledescription="carousel">
+    <div class="hero-carousel__track" aria-live="off">
+      <div class="hero-carousel__slide is-active" role="group" aria-roledescription="スライド" aria-label="1 / 6">
         <picture>
           <source srcset="img/hero/hero-A-2.webp" type="image/webp">
           <img src="img/hero/hero-A-2.png" alt="農業体験をする子供たち" class="hero-img" loading="eager" fetchpriority="high">
         </picture>
       </div>
-      <div class="hero-carousel__slide">
+      <div class="hero-carousel__slide" role="group" aria-roledescription="スライド" aria-label="2 / 6">
         <picture>
           <source srcset="img/hero/hero-B.webp" type="image/webp">
           <img src="img/hero/hero-B.png" alt="棚田・里山の風景" class="hero-img" loading="lazy">
         </picture>
       </div>
-      <div class="hero-carousel__slide">
+      <div class="hero-carousel__slide" role="group" aria-roledescription="スライド" aria-label="3 / 6">
         <picture>
           <source srcset="img/hero/hero-D.webp" type="image/webp">
           <img src="img/hero/hero-D.png" alt="カンボジアの水田とアンコール遺跡" class="hero-img" loading="lazy">
         </picture>
       </div>
-      <div class="hero-carousel__slide">
+      <div class="hero-carousel__slide" role="group" aria-roledescription="スライド" aria-label="4 / 6">
         <picture>
           <source srcset="img/hero/hero-E-2.webp" type="image/webp">
           <img src="img/hero/hero-E-2.png" alt="大学実験農場での研究シーン" class="hero-img" loading="lazy">
         </picture>
       </div>
-      <div class="hero-carousel__slide">
+      <div class="hero-carousel__slide" role="group" aria-roledescription="スライド" aria-label="5 / 6">
         <picture>
           <source srcset="img/hero/hero-F.webp" type="image/webp">
           <img src="img/hero/hero-F.png" alt="冬の農場" class="hero-img" loading="lazy">
         </picture>
       </div>
-      <div class="hero-carousel__slide">
+      <div class="hero-carousel__slide" role="group" aria-roledescription="スライド" aria-label="6 / 6">
         <picture>
           <source srcset="img/hero/hero-G.webp" type="image/webp">
           <img src="img/hero/hero-G.png" alt="農地のドローンビュー" class="hero-img" loading="lazy">
@@ -104,6 +104,7 @@
     </div>
     <button class="hero-carousel__arrow hero-carousel__arrow--prev" aria-label="前の画像">&#10094;</button>
     <button class="hero-carousel__arrow hero-carousel__arrow--next" aria-label="次の画像">&#10095;</button>
+    <button class="hero-carousel__pause" aria-label="スライドショーを一時停止">&#9646;&#9646;</button>
     <div class="hero-title-overlay">
       <img src="logo_1Ad.png" alt="埼玉大学 栽培学研究室" class="hero-title-overlay__img" loading="lazy">
     </div>
