@@ -112,6 +112,36 @@
   background: rgba(255, 255, 255, 0.85);
 }
 
+/* 研究室タイトルオーバーレイ */
+.hero-title-overlay {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 2rem;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 6px;
+  padding: 6px 12px;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.hero-title-overlay__img {
+  display: block;
+  height: 56px;
+  width: auto;
+}
+
+@media (max-width: 767px) {
+  .hero-title-overlay {
+    bottom: 1.5rem;
+    left: 1rem;
+    padding: 4px 8px;
+  }
+  .hero-title-overlay__img {
+    height: 38px;
+  }
+}
+
 /* ページトップコンテンツラッパー */
 .page-top-content {
   padding: 0;
@@ -511,7 +541,23 @@
   font-size: 1rem;
   font-weight: 700;
   color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* タイトルプレビュー（折りたたみ時のみ表示） */
+.year-preview {
   flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  padding: 0 var(--space-md);
+}
+
+.year-section[open] > summary .year-preview {
+  display: none;
 }
 
 .year-count {
@@ -528,6 +574,7 @@
   font-size: 0.65rem;
   color: var(--color-primary);
   flex-shrink: 0;
+  margin-left: auto;
   transition: transform 0.2s ease;
 }
 
