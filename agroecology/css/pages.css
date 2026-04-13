@@ -360,21 +360,860 @@
 /* ========================================
    業績（page-achievement）
 ======================================== */
-/* .jump-nav（7項目） */
+
+/* アコーディオンセクション */
+.achievement-section {
+  border-top: 1px solid var(--color-border);
+}
+
+.achievement-section:first-of-type {
+  border-top: none;
+}
+
+/* summary: クリック可能な見出し行 */
+.achievement-section > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  user-select: none;
+  border-radius: 2px;
+  transition: background-color 0.15s;
+}
+
+.achievement-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.achievement-section > summary:hover {
+  background-color: var(--color-bg-section-alt);
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+  margin-left: calc(-1 * var(--space-sm));
+  margin-right: calc(-1 * var(--space-sm));
+}
+
+/* summary 内の h3 はマージンをリセット */
+.achievement-section > summary h3 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  pointer-events: none;
+}
+
+/* 展開/折りたたみ矢印 */
+.achievement-section > summary::after {
+  content: '▶';
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.achievement-section[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+/* 件数バッジ */
+.section-count {
+  font-family: var(--font-ui-en);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-text-sub);
+  background: var(--color-bg-section-alt);
+  border: 1px solid var(--color-border);
+  padding: 0.1rem 0.5rem;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* セクション本文 */
+.achievement-body {
+  padding: var(--space-md) 0 var(--space-xl);
+  line-height: var(--line-height-body);
+  font-size: var(--font-size-sm);
+}
+
+/* 年見出し（JS によるグルーピング） */
+.year-heading {
+  font-family: var(--font-heading-en);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-xl) 0 var(--space-sm);
+  padding-bottom: var(--space-xs);
+}
+
+.year-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.year-heading:first-child {
+  margin-top: var(--space-sm);
+}
+
+/* 各エントリ */
+.paper-entry {
+  padding: var(--space-xs) 0 var(--space-sm);
+  border-bottom: 1px dotted var(--color-border);
+}
+
+.paper-entry:last-child {
+  border-bottom: none;
+}
+
+/* 学会発表・講演: 年別アコーディオン（入れ子） */
+.year-section {
+  border-top: 1px solid var(--color-border);
+}
+
+.year-section:first-of-type {
+  border-top: none;
+}
+
+.year-section > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 2px;
+  transition: background-color 0.15s;
+}
+
+.year-section > summary::-webkit-details-marker { display: none; }
+
+.year-section > summary:hover {
+  background-color: var(--color-bg-section-alt);
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+  margin-left: calc(-1 * var(--space-sm));
+  margin-right: calc(-1 * var(--space-sm));
+}
+
+.year-label {
+  font-family: var(--font-heading-en);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  flex: 1;
+}
+
+.year-count {
+  font-size: 0.78rem;
+  color: var(--color-text-sub);
+  background: var(--color-bg-section-alt);
+  border: 1px solid var(--color-border);
+  padding: 0.1rem 0.5rem;
+  border-radius: 10px;
+}
+
+.year-section > summary::after {
+  content: '▶';
+  font-size: 0.65rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.year-section[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.year-entries {
+  padding-bottom: var(--space-md);
+}
 
 /* ========================================
    研究室紹介（page-laboratory）
 ======================================== */
-/* .student-grid, .student-card, h4.research-theme */
+
+/* ジャンプナビ sticky */
+.page-laboratory .jump-nav {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 50;
+  background: var(--color-bg-main);
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ゼミ生グリッド（2列） */
+.student-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+  margin-bottom: var(--space-2xl);
+}
+
+/* カード */
+.student-card {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-bg-main);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* プロフィール部（写真 + 名前 + 一言） */
+.student-card__profile {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  align-items: flex-start;
+}
+
+.student-card__profile img.left {
+  float: none !important;
+  margin: 0 !important;
+  width: 90px;
+  height: auto !important;
+  flex-shrink: 0;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.student-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-card__info h4 {
+  margin-top: 0;
+  font-size: 0.95rem;
+}
+
+.student-card__info p {
+  margin-bottom: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+/* 研究テーマ（details/summary アコーディオン） */
+.student-card__research {
+  border-top: 1px solid var(--color-border);
+}
+
+.student-card__research summary {
+  list-style: none;
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  background: var(--color-bg-section-alt);
+  font-family: var(--font-body-ja);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-heading);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  line-height: var(--line-height-body);
+  user-select: none;
+}
+
+.student-card__research summary::-webkit-details-marker {
+  display: none;
+}
+
+.student-card__research summary::before {
+  content: '▶';
+  font-size: 0.6rem;
+  flex-shrink: 0;
+  margin-top: 0.3em;
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+}
+
+.student-card__research[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* font color タグを summary 内で無効化 */
+.student-card__research summary font {
+  color: inherit;
+}
+
+/* 研究内容本文（展開時） */
+.student-card__content {
+  padding: var(--space-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 767px) {
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+  .student-card__profile img.left {
+    width: 72px;
+  }
+}
+
+/* ========================================
+   卒業生リスト（obog-list）
+======================================== */
+
+.obog-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+}
+
+.obog-year {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.obog-year > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  background: var(--color-bg-section-alt);
+  font-family: var(--font-body-ja);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-heading);
+  user-select: none;
+}
+
+.obog-year > summary::-webkit-details-marker { display: none; }
+
+.obog-year > summary::before {
+  content: '▶';
+  font-size: 0.6rem;
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.obog-year[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.obog-year__label {
+  font-weight: 700;
+}
+
+.obog-year__count {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-sub);
+  margin-left: auto;
+}
+
+.obog-year__entries {
+  padding: var(--space-xs) 0;
+}
+
+.obog-entry {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 11rem;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  align-items: baseline;
+}
+
+.obog-entry:last-of-type {
+  border-bottom: none;
+}
+
+.obog-entry__name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-heading);
+}
+
+.obog-entry__title {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-body);
+  line-height: var(--line-height-body);
+}
+
+.obog-entry__career {
+  font-size: 0.75rem;
+  color: var(--color-text-sub);
+  text-align: right;
+}
+
+.obog-year__more {
+  display: block;
+  text-align: right;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.obog-year__more:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .obog-entry {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: var(--space-sm) var(--space-md);
+  }
+  .obog-entry__career {
+    text-align: left;
+    color: var(--color-text-sub);
+  }
+  .obog-entry__name::after {
+    content: '　';
+  }
+}
 
 /* ========================================
    農場だより（page-farm）
 ======================================== */
-/* .article-grid, .article-card */
+
+/* ---- イベントリスト ---- */
+.event-list {
+  list-style: none;
+  margin: var(--space-lg) 0;
+  padding: 0;
+}
+
+.event-item {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: start;
+}
+
+.event-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  padding-top: 0.15em;
+  white-space: nowrap;
+}
+
+.event-body {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  overflow: hidden;
+}
+
+.event-body a {
+  color: var(--color-primary-hover);
+}
+
+.event-body div + div {
+  margin-top: var(--space-xs);
+}
+
+.event-thumb {
+  float: right;
+  margin: 0 0 var(--space-xs) var(--space-sm);
+  border-radius: 3px;
+  width: 80px;
+  height: auto;
+}
+
+/* ---- 実習の記録グリッド ---- */
+.practice-grid {
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.practice-row {
+  display: grid;
+  grid-template-columns: 5.5rem 72px 1fr;
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.practice-year {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-body);
+  white-space: nowrap;
+}
+
+.practice-thumb img {
+  display: block;
+  width: 72px;
+  height: auto;
+  border-radius: 3px;
+}
+
+.practice-months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-xs);
+  align-items: center;
+}
+
+.practice-months a {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-hover);
+  background: var(--color-bg-section-alt);
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1.6;
+}
+
+.practice-months a:hover {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+/* ---- 2011〜2012年 個別記録 折りたたみ ---- */
+.practice-archive {
+  margin-top: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.practice-archive > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  user-select: none;
+}
+
+.practice-archive > summary::-webkit-details-marker { display: none; }
+
+.practice-archive > summary::before {
+  content: '▶';
+  font-size: 0.6rem;
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.practice-archive[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.practice-archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-md) var(--space-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.practice-archive-item {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: start;
+}
+
+.practice-archive-item:last-child {
+  border-bottom: none;
+}
+
+.practice-archive-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.practice-archive-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  white-space: nowrap;
+}
+
+.practice-archive-thumb {
+  width: 72px;
+  height: auto;
+  border-radius: 2px;
+}
+
+.practice-archive-desc {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+}
+
+.practice-archive-desc a {
+  color: var(--color-primary-hover);
+}
+
+/* ---- 農場だより レスポンシブ ---- */
+@media (max-width: 767px) {
+  .event-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .event-date {
+    font-weight: 600;
+  }
+  .event-thumb {
+    width: 60px;
+  }
+  .practice-row {
+    grid-template-columns: 4rem 56px 1fr;
+    gap: var(--space-sm);
+  }
+  .practice-thumb img {
+    width: 56px;
+  }
+  .practice-archive-item {
+    grid-template-columns: 1fr;
+  }
+  .practice-archive-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+}
 
 /* ========================================
    プロフィール（page-profile）
 ======================================== */
+
+/* 自己紹介 + 研究分野: 2カラム横並び */
+.profile-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+.profile-header-grid h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  .profile-header-grid { grid-template-columns: 1fr; }
+}
+
+/* 自己紹介の定義リスト */
+.profile-info {
+  margin: 0;
+  padding: 0;
+}
+
+.profile-info > div {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-info dt {
+  flex: 0 0 3rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  font-weight: 600;
+  padding-top: 0.1em;
+}
+
+.profile-info dd {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+/* 研究分野キーワード */
+.profile-keywords {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  border-left: 3px solid var(--color-border);
+  padding-left: var(--space-sm);
+  margin-top: var(--space-xs);
+  line-height: var(--line-height-body);
+}
+
+/* 現在の研究課題: 番号付きカード 2列グリッド */
+.profile-topics {
+  list-style: none;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  counter-reset: topic-counter;
+}
+
+.profile-topics li {
+  counter-increment: topic-counter;
+  background: var(--color-bg-section-alt);
+  border-left: 4px solid var(--color-primary);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.profile-topics li::before {
+  content: counter(topic-counter);
+  font-family: var(--font-heading-en);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  opacity: 0.45;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .profile-topics { grid-template-columns: 1fr; }
+}
+
+/* 所属学会: タグ/バッジ形式 */
+.society-tags {
+  list-style: none;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.society-tags li {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  padding: 0.2rem var(--space-md);
+  border-radius: 2px;
+  white-space: nowrap;
+  font-family: var(--font-body-ja);
+}
+
+/* 職歴テーブル */
+.career-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-xs) 0 var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.career-table td {
+  padding: 0.3rem var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  line-height: var(--line-height-body);
+  background: none;
+}
+
+.career-table tr:nth-child(even) td {
+  background: none;
+}
+
+.career-table tr:last-child td {
+  border-bottom: none;
+}
+
+.career-table .year-col {
+  white-space: nowrap;
+  color: var(--color-text-sub);
+  font-family: var(--font-ui-en);
+  font-size: 0.8rem;
+  width: 7.5rem;
+  padding-right: var(--space-md);
+}
+
+/* 学歴 / 研究職歴: 2カラム横並び */
+.career-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 767px) {
+  .career-grid { grid-template-columns: 1fr; }
+}
+
+/* 学歴: 2カラム横並び */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+.edu-grid h5 {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  .edu-grid { grid-template-columns: 1fr; }
+}
+
+/* 社会的活動: 2カラム横並び */
+.activities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 767px) {
+  .activities-grid { grid-template-columns: 1fr; }
+}
+
+.activities-grid h5 {
+  margin-top: 0;
+}
+
+.activity-list {
+  list-style: none;
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+}
+
+.activity-list li {
+  padding: var(--space-xs) 0 var(--space-xs) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  position: relative;
+}
+
+.activity-list li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+}
+
+.activity-list li:last-child {
+  border-bottom: none;
+}
+
 .content-area h5 {
   font-family: var(--font-body-ja);
   font-size: 0.875rem;

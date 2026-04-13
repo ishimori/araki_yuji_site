@@ -21,6 +21,7 @@
 - **コンテンツ不変**: テキスト・画像パス・PDFリンク・外部リンクは一切変更しない
 - **ページ構成維持**: 8ページ構成（index, profile, achievement, laboratory, farm, class, access, tour）を基本維持
 - **HTMLの変更は最小限**: CSS置き換えが主。HTML構造変更は必要箇所のみ
+- **画像・アセットが不足している場合**: オリジナルサイト `https://park.saitama-u.ac.jp/~agroecology/` から取得する（curl でダウンロード）
 
 ## サイト構造
 

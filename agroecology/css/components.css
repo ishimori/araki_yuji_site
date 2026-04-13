@@ -226,7 +226,7 @@
   margin-bottom: var(--space-xl);
 }
 
-.jump-nav a {
+.content-area .jump-nav a {
   display: inline-block;
   padding: var(--space-xs) var(--space-md);
   background-color: var(--color-primary);
@@ -238,8 +238,9 @@
   transition: background-color 0.2s;
 }
 
-.jump-nav a:hover {
+.content-area .jump-nav a:hover {
   background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
 }
 
 /* ========================================
@@ -320,6 +321,7 @@
   border: none;
   border-top: 1px solid var(--color-border);
   margin: var(--space-xl) 0;
+  clear: both;
 }
 
 /* 画像の float クラス（既存コンテンツ互換） */
