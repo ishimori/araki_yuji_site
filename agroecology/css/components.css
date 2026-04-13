@@ -93,7 +93,7 @@
   background-color: rgba(255,255,255,0.08);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
   .global-nav { display: none; }
   .hamburger   { display: flex; }
 }

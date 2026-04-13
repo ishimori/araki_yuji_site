@@ -85,9 +85,9 @@
       }
     });
 
-    // リサイズ時にモバイルメニューを閉じる
+    // リサイズ時にモバイルメニューを閉じる（ハンバーガー表示ブレークポイントと合わせて 959px）
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 767) {
+      if (window.innerWidth > 959) {
         hamburger.classList.remove('is-open');
         mobileMenu.classList.remove('is-open');
         hamburger.setAttribute('aria-label', 'メニューを開く');

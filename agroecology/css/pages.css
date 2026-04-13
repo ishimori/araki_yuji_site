@@ -168,12 +168,23 @@
   flex-shrink: 0;
 }
 
+/* タブレット幅（768〜1099px）: page-content の水平padding が space-md になるため
+   全幅セクションのマイナスマージンを合わせて縮小する */
+@media (max-width: 1099px) {
+  .research-themes,
+  .news-section {
+    margin-left: calc(-1 * var(--space-md));
+    margin-right: calc(-1 * var(--space-md));
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
 @media (max-width: 767px) {
   .research-themes__list { grid-template-columns: 1fr; }
   .research-themes {
-    margin-left: calc(-1 * var(--space-md));
-    margin-right: calc(-1 * var(--space-md));
-    padding: var(--space-xl) var(--space-md);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
   }
 }
 
@@ -241,9 +252,8 @@
 
 @media (max-width: 767px) {
   .news-section {
-    margin-left: calc(-1 * var(--space-md));
-    margin-right: calc(-1 * var(--space-md));
-    padding: var(--space-xl) var(--space-md);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
   }
 }
 
@@ -389,6 +399,16 @@
 /* ========================================
    アクセス（page-access）
 ======================================== */
+
+/* 研究室名・場所のキャプション（旧 p.large 互換） */
+.content-area p.large {
+  font-family: var(--font-heading-ja);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
 .page-access .map-wrapper {
   position: relative;
   width: 100%;
