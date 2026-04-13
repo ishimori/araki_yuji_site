@@ -4,7 +4,14 @@
       "Bash(curl -s https://park.saitama-u.ac.jp/~agroecology/index.html)",
       "Edit(/.claude/skills/dd/**)",
       "Bash(py -0)",
-      "Bash(where python3.10 python3.11 python3.12)"
+      "Bash(where python3.10 python3.11 python3.12)",
+      "Bash(mkdir -p photos/Downsized)",
+      "Bash(curl -o \"photos/Downsized/2024_mask_hazusu_man.png\" \"https://park.saitama-u.ac.jp/~agroecology/photos/Downsized/2024_mask_hazusu_man.png\")",
+      "Bash(curl -o \"photos/Downsized/2024_baseball_batter.png\" \"https://park.saitama-u.ac.jp/~agroecology/photos/Downsized/2024_baseball_batter.png\")",
+      "Bash(curl -o \"photos/Downsized/2025_shibasaki_AI.jpg\" \"https://park.saitama-u.ac.jp/~agroecology/photos/Downsized/2025_shibasaki_AI.jpg\")",
+      "Bash(curl -o \"photos/Downsized/2025_matsudo_800.jpg\" \"https://park.saitama-u.ac.jp/~agroecology/photos/Downsized/2025_matsudo_800.jpg\")",
+      "Bash(python c:/tmp/fix_farm.py)",
+      "Bash(python c:/tmp/reorder_farm.py)"
     ],
     "additionalDirectories": [
       "\\tmp"
