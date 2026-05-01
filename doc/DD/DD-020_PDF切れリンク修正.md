@@ -2,7 +2,7 @@
 
 | 作成日 | 更新日 | ステータス |
 |--------|--------|------------|
-| 2026-05-01 | 2026-05-01 | 進行中 |
+| 2026-05-01 | 2026-05-01 | 完了 |
 
 > アプローチ: バグ修正・ライトパス（画面ロジックではなく単純なリンク切れのため）
 > エビデンス: テスト出力（HTTP HEADリクエストでリンク到達性を検証）
@@ -77,10 +77,10 @@ doc/DD/DD-020/
 
 ### Phase 2: 修正後エビデンス・検証
 
-- [ ] [verification.md](DD-020/verification.md) 作成
-  - 修正前の `MISSING` 一覧 → 修正後の `OK` 一覧（テーブル形式）
-  - 該当ページをブラウザで開き，1リンク以上を実際にクリックしてPDFが開くことを目視確認
-- [ ] 関連DD（DD-019）の参照記述があれば更新
+- [x] [verification.md](DD-020/verification.md) 作成
+  - Playwright + `fetch HEAD` で 28/28件 200 OK / application/pdf 確認
+  - ユーザー報告分PDFをブラウザで開いて表示確認（[bug020-after-pdf-opened.png](DD-020/bug020-after-pdf-opened.png)）
+- [x] 関連DD（DD-019）の参照記述があれば更新 → DD-019との関係は cause-analysis.md に記載済み（リグレッションではない旨明確化）
 
 ## ログ
 
@@ -96,6 +96,12 @@ doc/DD/DD-020/
   - リンク書き換えスクリプト [`DD-020/rewrite_pdf_links.py`](DD-020/rewrite_pdf_links.py) を作成・実行
   - achievement.html: 6件，farm.html: 21件，access.html: 1件（計28件）の `href="X.pdf"` → `href="pdf/X.pdf"` 書き換え完了
   - 機械検証 [`DD-020/verify_links.py`](DD-020/verify_links.py): ローカル参照40件すべて存在，リンク切れ0件
+- **Phase 2 完了**:
+  - `python -m http.server 8765`（127.0.0.1）でローカルサーブ
+  - Playwright Chromium で achievement / farm / access の3ページを開き，全PDFリンクに対し `fetch HEAD` を実行 → 28/28件 200 OK / application/pdf
+  - ユーザー報告分PDF（`荒木ら201605生物育成概念.pdf`）をブラウザで開き表示確認 — 表紙のタイトル・著者がHTML記載と一致
+  - エビデンス: [`verification.md`](DD-020/verification.md), `bug020-after-achievement-link-highlighted.png`, `bug020-after-pdf-opened.png`
+  - サーバー停止確認済み
 
 ---
 
